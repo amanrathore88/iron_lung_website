@@ -2,16 +2,15 @@ import React from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
 import BlurText from '../../ui/BlurText';
+import { YOUTUBE_VIDEO_URL } from '../../../lib/constants';
 
 interface HeroOverlayProps {
   onDiscover: () => void;
-  onOpenVideo: () => void;
   scrollProgress?: number; // 0.0 to 1.0
 }
 
 export const HeroOverlay: React.FC<HeroOverlayProps> = ({
   onDiscover,
-  onOpenVideo,
   scrollProgress = 0,
 }) => {
 
@@ -99,8 +98,11 @@ export const HeroOverlay: React.FC<HeroOverlayProps> = ({
             </motion.button>
 
             {/* Secondary Watch Video Button */}
-            <motion.button
-              onClick={onOpenVideo}
+            <motion.a
+              href={YOUTUBE_VIDEO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch Video on YouTube"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ scale: 1.02 }}
@@ -110,13 +112,13 @@ export const HeroOverlay: React.FC<HeroOverlayProps> = ({
                 delay: 1.25,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="px-3.5 xs:px-4 md:px-3.5 lg:px-6 py-2.5 sm:py-3 md:py-3 lg:py-4 rounded-full bg-white/90 hover:bg-white text-slate-900 text-xs xs:text-[13px] md:text-xs lg:text-sm font-semibold border border-slate-300/80 shadow-sm backdrop-blur-md flex items-center justify-center gap-1.5 sm:gap-2 lg:gap-2.5 transition-[background-color,box-shadow,border-color] duration-200 whitespace-nowrap"
+              className="px-3.5 xs:px-4 md:px-3.5 lg:px-6 py-2.5 sm:py-3 md:py-3 lg:py-4 rounded-full bg-white/90 hover:bg-white text-slate-900 text-xs xs:text-[13px] md:text-xs lg:text-sm font-semibold border border-slate-300/80 shadow-sm backdrop-blur-md flex items-center justify-center gap-1.5 sm:gap-2 lg:gap-2.5 transition-[background-color,box-shadow,border-color] duration-200 whitespace-nowrap cursor-pointer no-underline"
             >
               <div className="w-4 h-4 sm:w-4 sm:h-4 lg:w-5 lg:h-5 rounded-full bg-slate-900 flex items-center justify-center text-white shrink-0">
                 <Play size={8} className="fill-white translate-x-[0.5px] lg:w-2.5 lg:h-2.5" />
               </div>
               <span>Watch Video</span>
-            </motion.button>
+            </motion.a>
           </div>
 
         </div>

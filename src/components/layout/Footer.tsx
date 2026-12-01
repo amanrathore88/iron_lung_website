@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
+import { SOCIAL_LINKS } from "@/lib/constants";
 import { ArrowUpRight, Send, Layers, MessageCircle } from "lucide-react";
 
 // Register ScrollTrigger safely for React
@@ -303,6 +304,21 @@ export function CinematicFooter() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handleContactClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const isAlreadyContact =
+      window.location.hash.toLowerCase().includes("contact") ||
+      window.location.pathname.toLowerCase().includes("contact");
+
+    if (isAlreadyContact) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.history.pushState(null, "", "#contact");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  };
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
@@ -359,6 +375,7 @@ export function CinematicFooter() {
                 <MagneticButton 
                   as="a" 
                   href="#contact" 
+                  onClick={handleContactClick}
                   className="footer-glass-pill px-6 sm:px-8 md:px-10 2xl:px-12 py-3.5 sm:py-4 md:py-5 2xl:py-5.5 rounded-full text-foreground font-bold text-xs sm:text-sm md:text-base 2xl:text-lg flex items-center gap-2.5 sm:gap-3 2xl:gap-3.5 group border-[#ff6900]/30 hover:border-[#ff6900] shadow-md hover:shadow-xl hover:shadow-[#ff6900]/15"
                 >
                   <div className="w-7 h-7 sm:w-8 sm:h-8 2xl:w-9 2xl:h-9 rounded-full bg-[#ff6900]/15 text-[#ff6900] flex items-center justify-center group-hover:bg-[#ff6900] group-hover:text-white transition-all">
@@ -394,17 +411,29 @@ export function CinematicFooter() {
 
               {/* Secondary Navigation Links */}
               <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 md:gap-4 2xl:gap-5 w-full mt-1 sm:mt-2">
-                <MagneticButton as="a" href="#features" className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
-                  Features
+                <MagneticButton
+                  as="a"
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground"
+                >
+                  Instagram
                 </MagneticButton>
-                <MagneticButton as="a" href="#contact" className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
+                <MagneticButton as="a" href="#contact" onClick={handleContactClick} className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
                   Contact Us
                 </MagneticButton>
                 <MagneticButton as="a" href="mailto:info@ironlung.in" className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
                   info@ironlung.in
                 </MagneticButton>
-                <MagneticButton as="a" href="#contact" className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
-                  IIT Kanpur DJAC
+                <MagneticButton
+                  as="a"
+                  href={SOCIAL_LINKS.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground"
+                >
+                  YouTube
                 </MagneticButton>
                 <MagneticButton as="a" href="#privacy-policy" className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
                   Privacy Policy

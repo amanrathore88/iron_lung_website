@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { HeroNavbar } from './components/layout/HeroNavbar';
 import { LandingBottomSections } from './components/layout/LandingBottomSections';
 import { StudioRoomBackground } from './components/sections/hero/StudioRoomBackground';
@@ -7,7 +7,6 @@ import { HeroOverlay } from './components/sections/hero/HeroOverlay';
 import { ScrollyFeaturesOverlay } from './components/sections/features/ScrollyFeaturesOverlay';
 import { AboutSectionOverlay } from './components/sections/about/AboutSectionOverlay';
 import { DashboardSectionOverlay } from './components/sections/dashboard/DashboardSectionOverlay';
-import { VideoModal } from './components/modals/VideoModal';
 import { BookDemoModal } from './components/modals/BookDemoModal';
 import { TechnologyPage } from './pages/TechnologyPage';
 import { AboutPage } from './pages/AboutPage';
@@ -33,7 +32,6 @@ const LAST_SNAP_STAGE = MOBILE_STAGE_STOPS.length - 1; // 7 (Mobile Companion)
 const BELOW_LAST_STAGE = LAST_SNAP_STAGE + 1;          // 8 (Free native scroll zone below Mobile Companion)
 
 export const App: React.FC = () => {
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState<boolean>(false);
   const [isBookDemoModalOpen, setIsBookDemoModalOpen] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.toLowerCase();
@@ -70,6 +68,7 @@ export const App: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const scrollyTrackRef = useRef<HTMLDivElement>(null);
   const scrollProgressRef = useRef<number>(0);
+  const prevViewRef = useRef<AppView>(currentView);
   const mobileStageIndexRef = useRef<number>(0);
   const isSnapAnimatingRef = useRef<boolean>(false);
   const snapAnimFrameRef = useRef<number | null>(null);
@@ -110,6 +109,14 @@ export const App: React.FC = () => {
       window.removeEventListener('hashchange', handlePopState);
     };
   }, []);
+
+  // Ensure every page transition starts cleanly at the top of the viewport
+  useLayoutEffect(() => {
+    if (prevViewRef.current !== currentView) {
+      prevViewRef.current = currentView;
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [currentView]);
 
   useEffect(() => {
     if (currentView !== 'home') return;
@@ -666,8 +673,9 @@ export const App: React.FC = () => {
       if (currentView !== 'technology') {
         window.history.pushState(null, '', '#how-it-works');
         setCurrentView('technology');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -675,8 +683,9 @@ export const App: React.FC = () => {
       if (currentView !== 'about') {
         window.history.pushState(null, '', '#about');
         setCurrentView('about');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -689,8 +698,9 @@ export const App: React.FC = () => {
       if (currentView !== 'contact') {
         window.history.pushState(null, '', '#contact');
         setCurrentView('contact');
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -774,7 +784,6 @@ export const App: React.FC = () => {
               {/* Layer 1 (z-[10]): Editorial About Us Section Overlay (media_1790142628076.png) */}
               <AboutSectionOverlay
                 scrollProgress={scrollProgress}
-                onOpenVideo={() => setIsVideoModalOpen(true)}
               />
 
               {/* Layer 2 (z-[15]): Prominent Centered Tagline: YOUR DASHBOARD AWAITS (Popcorn Pop Animation) */}
@@ -794,7 +803,6 @@ export const App: React.FC = () => {
               {isAppReady && (
                 <HeroOverlay
                   onDiscover={() => scrollToStage('screen')}
-                  onOpenVideo={() => setIsVideoModalOpen(true)}
                   scrollProgress={scrollProgress}
                 />
               )}
@@ -815,12 +823,6 @@ export const App: React.FC = () => {
           <LandingBottomSections onBookDemo={() => handleNavigation('book-demo')} />
         </>
       )}
-
-      {/* Video Modal */}
-      <VideoModal
-        isOpen={isVideoModalOpen}
-        onClose={() => setIsVideoModalOpen(false)}
-      />
 
       {/* Book a Free Demo Modal (Exact Uploaded Design Replica) */}
       <BookDemoModal

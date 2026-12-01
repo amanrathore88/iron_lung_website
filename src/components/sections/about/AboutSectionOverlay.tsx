@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Play } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { YOUTUBE_VIDEO_URL } from '../../../lib/constants';
 
 interface AboutSectionOverlayProps {
   scrollProgress: number; // 0.0 to 1.0
-  onOpenVideo?: () => void;
   onExploreAbout?: () => void;
 }
 
@@ -62,7 +62,6 @@ const StatCounter: React.FC<StatCounterProps> = ({
 
 export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
   scrollProgress,
-  onOpenVideo,
 }) => {
   const isDesktop = typeof window !== 'undefined' ? window.innerWidth >= 1024 : true;
 
@@ -322,13 +321,15 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
 
             {/* Video Trigger (Positioned cohesively below paragraph matching reference) */}
             <div className="mt-2.5 xs:mt-3 sm:mt-6 lg:mt-7 xl:mt-8 z-10 pointer-events-auto">
-              <motion.button
+              <motion.a
+                href={YOUTUBE_VIDEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0, scale: 0.92, y: 8 }}
                 animate={isEntered ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.92, y: 8 }}
                 transition={{ duration: 0.5, ease: 'easeOut', delay: 0.92 }}
-                onClick={onOpenVideo}
-                aria-label="Play Our Story Video"
-                className="group flex items-center gap-3 cursor-pointer focus:outline-none"
+                aria-label="Play Our Story Video on YouTube"
+                className="group flex items-center gap-3 cursor-pointer focus:outline-none no-underline"
               >
                 <div className="w-[34px] h-[34px] sm:w-[38px] sm:h-[38px] lg:w-[42px] lg:h-[42px] xl:w-[46px] xl:h-[46px] rounded-full bg-[#0A1118] text-white flex items-center justify-center shadow-md group-hover:scale-110 group-hover:bg-[#ff6900] transition-all duration-300 shrink-0">
                   <Play size={12} className="fill-white translate-x-[1px] group-hover:translate-x-[3px] text-white transition-transform duration-300" />
@@ -337,7 +338,7 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
                   OUR STORY
                 </span>
                 <div className="w-10 sm:w-10 lg:w-12 xl:w-14 h-[1.5px] bg-[#0A1118]/30 lg:bg-[#0A1118]/25 transition-all duration-300 group-hover:w-14 sm:group-hover:w-16 group-hover:bg-[#ff6900]" />
-              </motion.button>
+              </motion.a>
             </div>
           </div>
 
