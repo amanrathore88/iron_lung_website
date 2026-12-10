@@ -14,16 +14,16 @@ export const MobileDashboardShowcase: React.FC<MobileDashboardShowcaseProps> = (
   return (
     <section
       id="mobile-dashboard-details"
-      className="md:hidden relative w-full bg-[#FAF7F2] text-[#0A1118] px-5 pt-10 pb-14 border-t border-black/[0.05] overflow-hidden"
+      className="md:hidden relative w-full bg-[#FAF7F2] text-[#0A1118] px-5 pt-11 pb-14 border-t border-black/[0.05] overflow-hidden"
     >
       <div className="w-full max-w-[360px] mx-auto flex flex-col items-center">
-        {/* 1. Centered Section Heading */}
+        {/* 1. Centered Enlarged Bold Section Heading */}
         <motion.h3
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="text-center text-[13px] xs:text-[14px] font-bold uppercase tracking-[0.14em] text-[#0A1118] leading-[1.45]"
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
+          className="text-center text-[22px] xs:text-[25px] font-extrabold uppercase tracking-[-0.015em] text-[#0A1118] leading-[1.18]"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
           REAL-TIME LUNG
@@ -32,38 +32,44 @@ export const MobileDashboardShowcase: React.FC<MobileDashboardShowcaseProps> = (
         </motion.h3>
 
         {/* 2. Overlapping Athlete Photo + Phone Session Report Mockup */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: 0.08, ease: EASE_OUT_EXPO }}
-          className="w-full mt-7 relative"
-        >
+        <div className="w-full mt-7 relative">
           {/* Right: Athlete Photo */}
-          <div className="w-[74%] ml-auto aspect-[16/10] rounded-xl overflow-hidden shadow-[0_12px_28px_rgba(10,17,24,0.16)] bg-[#0A1118]">
+          <motion.div
+            initial={{ opacity: 0, x: 18, y: 12 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.52, delay: 0.08, ease: EASE_OUT_EXPO }}
+            className="w-[74%] ml-auto aspect-[16/10] rounded-xl overflow-hidden shadow-[0_12px_28px_rgba(10,17,24,0.16)] bg-[#0A1118]"
+          >
             <img
               src="/images/about/about-hero-man.jpg"
               alt="Athlete training with IronLung"
               className="w-full h-full object-cover object-top select-none pointer-events-none"
             />
-          </div>
+          </motion.div>
 
           {/* Left Foreground: Overlapping Phone Session Report Mockup */}
-          <div className="w-[44%] -mt-20 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT_EXPO }}
+            className="w-[44%] -mt-20 relative z-10"
+          >
             <img
               src="/images/dashboard/phone-mockup.png"
               alt="Iron Lung Mobile App Session Report Mockup"
               className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_16px_30px_rgba(0,0,0,0.22)]"
             />
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* 3. Bold Statement Copy */}
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, delay: 0.14, ease: EASE_OUT_EXPO }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48, delay: 0.22, ease: EASE_OUT_EXPO }}
           className="mt-6 text-left text-[17px] xs:text-[18.5px] font-bold uppercase tracking-[-0.015em] leading-[1.3] text-[#0A1118]"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
@@ -72,10 +78,10 @@ export const MobileDashboardShowcase: React.FC<MobileDashboardShowcaseProps> = (
 
         {/* 4. Centered Subtle Expert Consultation CTA Button */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT_EXPO }}
+          initial={{ opacity: 0, y: 14, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45, delay: 0.28, ease: EASE_OUT_EXPO }}
           className="mt-7 flex justify-center w-full"
         >
           <button

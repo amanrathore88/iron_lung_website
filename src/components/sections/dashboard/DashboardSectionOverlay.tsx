@@ -288,11 +288,8 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
         /* =================================================================== */
         <div className="w-full h-full pt-[70px] pb-8 px-5 flex flex-col items-center justify-center">
           <div className="w-full max-w-[360px] flex flex-col items-center justify-center">
-            {/* 1. Heading: YOUR DASHBOARD AWAITS */}
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            {/* 1. Heading: YOUR DASHBOARD AWAITS (Clean staggered upward reveal) */}
+            <h2
               className="w-full text-center select-none"
               style={{
                 fontFamily: "'Poppins', sans-serif",
@@ -302,16 +299,41 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
                 letterSpacing: '-0.03em',
               }}
             >
-              <span className="block text-[#ff6900]">YOUR</span>
-              <span className="block text-[#0A1118]">DASHBOARD</span>
-              <span className="block text-[#ff6900]">AWAITS</span>
-            </motion.h2>
+              <motion.span
+                initial={{ opacity: 0, y: 20 }}
+                animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.44, delay: 0.02, ease: [0.22, 1, 0.36, 1] }}
+                className="block text-[#ff6900]"
+              >
+                YOUR
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 20 }}
+                animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.44, delay: 0.09, ease: [0.22, 1, 0.36, 1] }}
+                className="block text-[#0A1118]"
+              >
+                DASHBOARD
+              </motion.span>
+              <motion.span
+                initial={{ opacity: 0, y: 20 }}
+                animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.44, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="block text-[#ff6900]"
+              >
+                AWAITS
+              </motion.span>
+            </h2>
 
-            {/* 2. Desktop Dashboard Monitor appearing smoothly in sync with heading */}
+            {/* 2. Desktop Dashboard Monitor rising gently into place */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 32, scale: 0.96 }}
+              animate={
+                isTextActive
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 32, scale: 0.96 }
+              }
+              transition={{ duration: 0.56, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="w-full max-w-[340px] mt-8 flex items-center justify-center will-change-transform"
             >
               <img
