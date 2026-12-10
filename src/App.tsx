@@ -15,9 +15,9 @@ import { LoadingScreen } from './components/ui/LoadingScreen';
 
 export type AppView = 'home' | 'technology' | 'about' | 'contact';
 
-// Ordered mobile snap stops from Hero (Stage 0) up to Mobile Companion (Stage 7).
+// Ordered mobile snap stops from Hero (Stage 0) up to Your Dashboard Awaits (Stage 5).
 // Swiping smoothly steps through all stages while keeping the browser address bar fixed in place.
-// Below Mobile Companion (Stage 7), normal native free scrolling resumes for landing bottom sections.
+// Below Stage 5 (0.890), normal native free scrolling resumes smoothly for MobileDashboardShowcase and bottom sections.
 const MOBILE_STAGE_STOPS = [
   { restP: 0.00,  downStartP: 0.125, upStartP: 0.00,  durationMs: 1050 }, // 0: Hero Section
   { restP: 0.255, downStartP: 0.355, upStartP: 0.25,  durationMs: 1050 }, // 1: Feature 01 (Smart Touch Screen)
@@ -25,11 +25,9 @@ const MOBILE_STAGE_STOPS = [
   { restP: 0.695, downStartP: 0.720, upStartP: 0.685, durationMs: 1000 }, // 3: Feature 03 (Ergonomic Chair)
   { restP: 0.835, downStartP: 0.835, upStartP: 0.815, durationMs: 980 },  // 4: About Us (Our Story)
   { restP: 0.890, downStartP: 0.890, upStartP: 0.890, durationMs: 1000 }, // 5: Your Dashboard Awaits
-  { restP: 0.950, downStartP: 0.950, upStartP: 0.950, durationMs: 1000 }, // 6: Desktop Web Portal
-  { restP: 0.985, downStartP: 0.985, upStartP: 0.985, durationMs: 1000 }, // 7: Mobile Companion
 ];
-const LAST_SNAP_STAGE = MOBILE_STAGE_STOPS.length - 1; // 7 (Mobile Companion)
-const BELOW_LAST_STAGE = LAST_SNAP_STAGE + 1;          // 8 (Free native scroll zone below Mobile Companion)
+const LAST_SNAP_STAGE = MOBILE_STAGE_STOPS.length - 1; // 5 (Your Dashboard Awaits)
+const BELOW_LAST_STAGE = LAST_SNAP_STAGE + 1;          // 6 (Free native scroll zone below Dashboard Intro)
 
 export const App: React.FC = () => {
   const [isBookDemoModalOpen, setIsBookDemoModalOpen] = useState<boolean>(() => {
@@ -238,92 +236,6 @@ export const App: React.FC = () => {
               const progress = Math.min(1, Math.max(0, (scrollY - trackTop) / trackSpan));
 
               if (window.innerWidth < 768) {
-                // When scrolling UP natively from below Mobile Companion back into Mobile Companion,
-                // pause cleanly at Mobile Companion (0.985) so upward scroll momentum doesn't fly past into earlier sections.
-                if (lastRawProgress > 0.990 && progress <= 0.990) {
-                  const compP = MOBILE_STAGE_STOPS[LAST_SNAP_STAGE].restP;
-                  lastRawProgress = compP;
-                  scrollProgressRef.current = compP;
-                  setScrollProgress(compP);
-                  mobileStageIndexRef.current = LAST_SNAP_STAGE;
-                  snapCooldownUntilRef.current = performance.now() + 350;
-                  window.scrollTo({
-                    top: trackTop + compP * trackSpan,
-                    behavior: 'instant' as ScrollBehavior,
-                  });
-                  ticking = false;
-                  return;
-                }
-
-                // Rapid scroll protection on mobile across Stages 5, 6, and 7:
-                // 1) Catch quick downward scrolls from "Your Dashboard Awaits" reading zone (<= 0.926)
-                // so they stop firmly at "Desktop Web Portal" (0.950) instead of flying past.
-                if (lastRawProgress <= 0.926 && progress > 0.952) {
-                  const targetP = MOBILE_STAGE_STOPS[6].restP;
-                  lastRawProgress = targetP;
-                  scrollProgressRef.current = targetP;
-                  setScrollProgress(targetP);
-                  mobileStageIndexRef.current = 6;
-                  snapCooldownUntilRef.current = performance.now() + 350;
-                  window.scrollTo({
-                    top: trackTop + targetP * trackSpan,
-                    behavior: 'instant' as ScrollBehavior,
-                  });
-                  ticking = false;
-                  return;
-                }
-
-                // 2) Catch quick downward scrolls from "Desktop Web Portal" (0.930 - 0.960)
-                // so they stop firmly at "Mobile Companion" (0.985) instead of overshooting into bottom sections.
-                if (lastRawProgress >= 0.930 && lastRawProgress <= 0.960 && progress > 0.980) {
-                  const targetP = MOBILE_STAGE_STOPS[7].restP;
-                  lastRawProgress = targetP;
-                  scrollProgressRef.current = targetP;
-                  setScrollProgress(targetP);
-                  mobileStageIndexRef.current = 7;
-                  snapCooldownUntilRef.current = performance.now() + 350;
-                  window.scrollTo({
-                    top: trackTop + targetP * trackSpan,
-                    behavior: 'instant' as ScrollBehavior,
-                  });
-                  ticking = false;
-                  return;
-                }
-
-                // 3) Catch quick upward scrolls from "Mobile Companion" (>= 0.970)
-                // so they stop firmly at "Desktop Web Portal" (0.950) instead of skipping to Dashboard.
-                if (lastRawProgress >= 0.970 && progress < 0.950) {
-                  const targetP = MOBILE_STAGE_STOPS[6].restP;
-                  lastRawProgress = targetP;
-                  scrollProgressRef.current = targetP;
-                  setScrollProgress(targetP);
-                  mobileStageIndexRef.current = 6;
-                  snapCooldownUntilRef.current = performance.now() + 350;
-                  window.scrollTo({
-                    top: trackTop + targetP * trackSpan,
-                    behavior: 'instant' as ScrollBehavior,
-                  });
-                  ticking = false;
-                  return;
-                }
-
-                // 4) Catch quick upward scrolls from "Desktop Web Portal" (0.930 - 0.969) back towards Dashboard,
-                // settling smoothly at the dashboard reading position (0.890) without flickering.
-                if (lastRawProgress >= 0.930 && lastRawProgress < 0.970 && progress < 0.890) {
-                  const dashP = MOBILE_STAGE_STOPS[5].restP;
-                  lastRawProgress = dashP;
-                  scrollProgressRef.current = dashP;
-                  setScrollProgress(dashP);
-                  mobileStageIndexRef.current = 5;
-                  snapCooldownUntilRef.current = performance.now() + 350;
-                  window.scrollTo({
-                    top: trackTop + dashP * trackSpan,
-                    behavior: 'instant' as ScrollBehavior,
-                  });
-                  ticking = false;
-                  return;
-                }
-
                 mobileStageIndexRef.current = findNearestStageIndex(progress);
               } else {
                 // On desktop, catch quick scrolls from "Your Dashboard Awaits" (<= 0.932)
@@ -619,9 +531,7 @@ export const App: React.FC = () => {
         else if (stageVal === 'uv') targetIdx = 2;
         else if (stageVal === 'comfort') targetIdx = 3;
         else if (stageVal === 'about') targetIdx = 4;
-        else if (stageVal === 'dashboard') targetIdx = 5;
-        else if (stageVal === 'portal') targetIdx = 6;
-        else if (stageVal === 'companion') targetIdx = 7;
+        else if (stageVal === 'dashboard' || stageVal === 'portal' || stageVal === 'companion') targetIdx = 5;
         animateMobileSnapRef.current(targetIdx, Math.min(LAST_SNAP_STAGE, mobileStageIndexRef.current));
         return;
       }
@@ -791,7 +701,6 @@ export const App: React.FC = () => {
                 scrollProgress={scrollProgress}
                 onNavigateToPortal={() => scrollToStage('portal')}
                 onNavigateToCompanion={() => scrollToStage('companion')}
-                onContactUs={() => handleNavigation('contact')}
               />
 
               {/* Layer 3 (z-[20]): Real-time WebGL 3D Interactive Model Canvas (Transparent canvas, 3D model sweeps over layers) */}
@@ -820,8 +729,11 @@ export const App: React.FC = () => {
             </div>
           </div>
 
-          {/* Landing Page Bottom Sections (CTA, Partners Marquee & Cinematic Footer) */}
-          <LandingBottomSections onBookDemo={() => handleNavigation('book-demo')} />
+          {/* Landing Page Bottom Sections (Mobile Dashboard Details, YouTube, CTA, Partners Marquee & Cinematic Footer) */}
+          <LandingBottomSections
+            onBookDemo={() => handleNavigation('book-demo')}
+            onContactUs={() => handleNavigation('contact')}
+          />
         </>
       )}
 
