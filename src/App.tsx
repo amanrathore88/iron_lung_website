@@ -24,7 +24,7 @@ const MOBILE_STAGE_STOPS = [
   { restP: 0.475, downStartP: 0.575, upStartP: 0.47,  durationMs: 1000 }, // 2: Feature 02 (UV Sanitization)
   { restP: 0.695, downStartP: 0.720, upStartP: 0.685, durationMs: 1000 }, // 3: Feature 03 (Ergonomic Chair)
   { restP: 0.835, downStartP: 0.835, upStartP: 0.815, durationMs: 980 },  // 4: About Us (Our Story)
-  { restP: 0.890, downStartP: 0.890, upStartP: 0.890, durationMs: 1000 }, // 5: Your Dashboard Awaits
+  { restP: 0.998, downStartP: 0.998, upStartP: 0.998, durationMs: 980 },  // 5: Your Dashboard Awaits (at trackBottom for seamless native scroll below)
 ];
 const LAST_SNAP_STAGE = MOBILE_STAGE_STOPS.length - 1; // 5 (Your Dashboard Awaits)
 const BELOW_LAST_STAGE = LAST_SNAP_STAGE + 1;          // 6 (Free native scroll zone below Dashboard Intro)
@@ -120,7 +120,9 @@ export const App: React.FC = () => {
     if (currentView !== 'home') return;
 
     const findNearestStageIndex = (progress: number): number => {
-      if (progress > 0.992) return BELOW_LAST_STAGE;
+      if (window.scrollY > (scrollyTrackRef.current ? scrollyTrackRef.current.offsetTop + scrollyTrackRef.current.offsetHeight - stableMobileH + 8 : Infinity)) {
+        return BELOW_LAST_STAGE;
+      }
       let bestIdx = 0;
       let bestDist = Infinity;
       for (let i = 0; i < MOBILE_STAGE_STOPS.length; i++) {
@@ -335,11 +337,15 @@ export const App: React.FC = () => {
         return;
       }
 
-      // If at or past track bottom and scrolling down into bottom sections, allow native scroll
+      // If at or past the final Dashboard stage (or track bottom) and scrolling down,
+      // allow 100% natural native browser scrolling so the next section reveals gradually 1:1 with finger.
       if (
-        (mobileStageIndexRef.current === BELOW_LAST_STAGE && dy > 0) ||
-        (window.scrollY >= trackBottom - 4 && dy > 0)
+        (mobileStageIndexRef.current >= LAST_SNAP_STAGE && dy > 0) ||
+        (window.scrollY >= trackBottom - 8 && dy > 0)
       ) {
+        if (window.scrollY > trackBottom + 8) {
+          mobileStageIndexRef.current = BELOW_LAST_STAGE;
+        }
         return;
       }
 
@@ -405,8 +411,8 @@ export const App: React.FC = () => {
       }
 
       if (
-        (mobileStageIndexRef.current === BELOW_LAST_STAGE && dy > 0) ||
-        (window.scrollY >= trackBottom - 4 && dy > 0)
+        (mobileStageIndexRef.current >= LAST_SNAP_STAGE && dy > 0) ||
+        (window.scrollY >= trackBottom - 8 && dy > 0)
       ) {
         return;
       }
@@ -453,8 +459,8 @@ export const App: React.FC = () => {
       }
 
       if (
-        (mobileStageIndexRef.current === BELOW_LAST_STAGE && dy > 0) ||
-        (window.scrollY >= trackBottom - 4 && dy > 0)
+        (mobileStageIndexRef.current >= LAST_SNAP_STAGE && dy > 0) ||
+        (window.scrollY >= trackBottom - 8 && dy > 0)
       ) {
         return;
       }
@@ -685,7 +691,7 @@ export const App: React.FC = () => {
           {/* Multi-Stage Scrollytelling Track (h-[1080vh] on mobile, h-[1040vh] on desktop: 3D model flight, feature scrollytelling, About Us, Desktop & Phone Dashboard) */}
           <div id="scrolly-track" ref={scrollyTrackRef} className="relative h-[1080vh] md:h-[1040vh] w-full">
             {/* Sticky Viewport Pin: 100dvh adapts seamlessly when mobile browser URL bar expands or collapses */}
-            <div className={`sticky top-0 h-[100dvh] min-h-[100dvh] w-full overflow-hidden ${scrollProgress > 0.78 ? 'bg-[#FAF7F2]' : 'bg-white'} ${scrollProgress < 0.992 ? 'max-md:touch-none' : ''}`}>
+            <div className={`sticky top-0 h-[100dvh] min-h-[100dvh] w-full overflow-hidden ${scrollProgress > 0.78 ? 'bg-[#FAF7F2]' : 'bg-white'} ${scrollProgress < 0.990 ? 'max-md:touch-none' : ''}`}>
               {/* Layer 0 (z-0): Studio Room Background */}
               <StudioRoomBackground scrollProgress={scrollProgress} />
 

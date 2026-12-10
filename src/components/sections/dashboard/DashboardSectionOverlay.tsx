@@ -118,6 +118,16 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
   });
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const preload = (src: string) => {
+      const img = new Image();
+      img.src = src;
+    };
+    preload('/images/dashboard/desktop-mockup.png');
+    preload('/images/dashboard/phone-mockup.png');
+  }, []);
+
+  useEffect(() => {
     let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 1440;
     const handleResize = () => {
       if (typeof window !== 'undefined' && window.innerWidth < 768 && Math.abs(window.innerWidth - lastWidth) < 20) {
@@ -280,9 +290,9 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
           <div className="w-full max-w-[360px] flex flex-col items-center justify-center">
             {/* 1. Heading: YOUR DASHBOARD AWAITS */}
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="w-full text-center select-none"
               style={{
                 fontFamily: "'Poppins', sans-serif",
@@ -297,21 +307,19 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
               <span className="block text-[#ff6900]">AWAITS</span>
             </motion.h2>
 
-            {/* 2. Desktop Dashboard Monitor rising smoothly from below */}
+            {/* 2. Desktop Dashboard Monitor appearing smoothly in sync with heading */}
             <motion.div
-              initial={{ opacity: 0, y: 44, scale: 0.97 }}
-              animate={
-                isTextActive
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 44, scale: 0.97 }
-              }
-              transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[340px] mt-8 flex items-center justify-center"
+              initial={{ opacity: 0, y: 18 }}
+              animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-[340px] mt-8 flex items-center justify-center will-change-transform"
             >
               <img
                 src="/images/dashboard/desktop-mockup.png"
                 alt="Iron Lung User Dashboard Desktop Mockup"
-                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_16px_32px_rgba(0,0,0,0.14)]"
+                loading="eager"
+                decoding="sync"
+                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]"
               />
             </motion.div>
           </div>
