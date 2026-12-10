@@ -304,6 +304,19 @@ export const App: React.FC = () => {
       }
     };
 
+    const scrollToBelowTrack = (fallbackTop: number, now: number) => {
+      mobileStageIndexRef.current = BELOW_LAST_STAGE;
+      snapCooldownUntilRef.current = now + 400;
+      const detailsEl = document.getElementById('mobile-dashboard-details');
+      const targetTop = detailsEl
+        ? detailsEl.getBoundingClientRect().top + window.scrollY
+        : fallbackTop;
+      window.scrollTo({
+        top: targetTop,
+        behavior: 'smooth',
+      });
+    };
+
     const handleTouchMove = (e: TouchEvent) => {
       if (window.innerWidth >= 768 || ignoreTouchGesture || e.touches.length === 0) return;
 
@@ -353,12 +366,7 @@ export const App: React.FC = () => {
             const dir = dy > 0 ? 1 : -1;
             const fromIdx = mobileStageIndexRef.current;
             if (fromIdx === LAST_SNAP_STAGE && dir > 0) {
-              mobileStageIndexRef.current = BELOW_LAST_STAGE;
-              snapCooldownUntilRef.current = now + 400;
-              window.scrollTo({
-                top: trackBottom + 10,
-                behavior: 'smooth',
-              });
+              scrollToBelowTrack(trackBottom + h, now);
               return;
             }
             if (fromIdx === BELOW_LAST_STAGE && dir < 0) {
@@ -410,12 +418,7 @@ export const App: React.FC = () => {
           const dir = dy > 0 ? 1 : -1;
           const fromIdx = mobileStageIndexRef.current;
           if (fromIdx === LAST_SNAP_STAGE && dir > 0) {
-            mobileStageIndexRef.current = BELOW_LAST_STAGE;
-            snapCooldownUntilRef.current = now + 400;
-            window.scrollTo({
-              top: trackBottom + 10,
-              behavior: 'smooth',
-            });
+            scrollToBelowTrack(trackBottom + h, now);
             return;
           }
           if (fromIdx === BELOW_LAST_STAGE && dir < 0) {
@@ -483,12 +486,7 @@ export const App: React.FC = () => {
       const dir = dy > 0 ? 1 : -1;
       const fromIdx = mobileStageIndexRef.current;
       if (fromIdx === LAST_SNAP_STAGE && dir > 0) {
-        mobileStageIndexRef.current = BELOW_LAST_STAGE;
-        snapCooldownUntilRef.current = now + 400;
-        window.scrollTo({
-          top: trackBottom + 10,
-          behavior: 'smooth',
-        });
+        scrollToBelowTrack(trackBottom + h, now);
         return;
       }
       if (fromIdx === BELOW_LAST_STAGE && dir < 0) {
@@ -686,8 +684,8 @@ export const App: React.FC = () => {
 
           {/* Multi-Stage Scrollytelling Track (h-[1080vh] on mobile, h-[1040vh] on desktop: 3D model flight, feature scrollytelling, About Us, Desktop & Phone Dashboard) */}
           <div id="scrolly-track" ref={scrollyTrackRef} className="relative h-[1080vh] md:h-[1040vh] w-full">
-            {/* Sticky Viewport Pin: 100svh preserves consistent layout matching mobile browser address bar */}
-            <div className={`sticky top-0 h-[100svh] min-h-[100svh] w-full overflow-hidden ${scrollProgress > 0.78 ? 'bg-[#FAF7F2]' : 'bg-white'} ${scrollProgress < 0.992 ? 'max-md:touch-none' : ''}`}>
+            {/* Sticky Viewport Pin: 100dvh adapts seamlessly when mobile browser URL bar expands or collapses */}
+            <div className={`sticky top-0 h-[100dvh] min-h-[100dvh] w-full overflow-hidden ${scrollProgress > 0.78 ? 'bg-[#FAF7F2]' : 'bg-white'} ${scrollProgress < 0.992 ? 'max-md:touch-none' : ''}`}>
               {/* Layer 0 (z-0): Studio Room Background */}
               <StudioRoomBackground scrollProgress={scrollProgress} />
 
