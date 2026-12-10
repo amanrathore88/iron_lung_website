@@ -791,6 +791,7 @@ export const App: React.FC = () => {
                 scrollProgress={scrollProgress}
                 onNavigateToPortal={() => scrollToStage('portal')}
                 onNavigateToCompanion={() => scrollToStage('companion')}
+                onContactUs={() => handleNavigation('contact')}
               />
 
               {/* Layer 3 (z-[20]): Real-time WebGL 3D Interactive Model Canvas (Transparent canvas, 3D model sweeps over layers) */}

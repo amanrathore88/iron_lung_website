@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { PopcornText } from '../../ui/PopcornText';
 import type { AnimationOptions } from 'framer-motion';
@@ -21,6 +21,7 @@ interface DashboardSectionOverlayProps {
   onOpenVideo?: () => void;
   onNavigateToPortal?: () => void;
   onNavigateToCompanion?: () => void;
+  onContactUs?: () => void;
 }
 
 const TOP_WORDS = [
@@ -110,11 +111,14 @@ const SaveReportDownloadIcon: React.FC = () => (
 
 export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = ({
   scrollProgress,
+  onContactUs,
 }) => {
   const [windowDimensions, setWindowDimensions] = useState({
     width: typeof window !== 'undefined' ? window.innerWidth : 1440,
     height: typeof window !== 'undefined' ? window.innerHeight : 900,
   });
+  const mobileContentRef = useRef<HTMLDivElement>(null);
+  const [mobileContentHeight, setMobileContentHeight] = useState<number>(0);
 
   useEffect(() => {
     let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 1440;
@@ -134,6 +138,24 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
 
   const isDesktop = windowDimensions.width >= 1024;
   const isMobile = windowDimensions.width < 768;
+
+  // Measure unified mobile editorial height so panning between Stage 5 and Stage 7 fits any phone screen
+  useEffect(() => {
+    if (!isMobile || !mobileContentRef.current) return;
+    const el = mobileContentRef.current;
+    const updateHeight = () => setMobileContentHeight(el.scrollHeight);
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isMobile, windowDimensions.width, scrollProgress >= 0.84]);
+
+  // Smooth vertical pan across the 1.5+ screen mobile editorial showcase (0.905 -> 0.978)
+  const mobilePanT = Math.min(1, Math.max(0, (scrollProgress - 0.905) / 0.073));
+  const mobilePanEase =
+    mobilePanT <= 0 ? 0 : mobilePanT >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * mobilePanT);
+  const maxMobilePan = Math.max(0, mobileContentHeight - windowDimensions.height + 64);
+  const mobilePanY = -mobilePanEase * maxMobilePan;
 
 
 
@@ -270,9 +292,110 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
       {/* Top Header Soft Gradient Fade beneath Navbar */}
       <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#FAF7F2]/95 via-[#FAF7F2]/50 to-transparent pointer-events-none z-[10]" />
 
-      {/* ===================================================================== */}
-      {/* LAYER 1: POPCORN TEXT (Plays ONCE on entry, then glides off-screen)   */}
-      {/* ===================================================================== */}
+      {isMobile ? (
+        /* =================================================================== */
+        /* MOBILE VIEW (< 768px): Unified 1.5+ Screen Editorial Showcase       */
+        /* Combines Heading + Desktop Monitor + Info/Contact + Phone + Photo   */
+        /* =================================================================== */
+        <div
+          ref={mobileContentRef}
+          className="absolute inset-x-0 top-0 pt-[66px] px-5 pb-12 flex flex-col items-center will-change-transform"
+          style={{
+            transform: `translate3d(0, ${mobilePanY.toFixed(1)}px, 0)`,
+          }}
+        >
+          {/* 1. Heading: YOUR DASHBOARD AWAITS */}
+          <motion.h2
+            initial={{ opacity: 0, y: 26 }}
+            animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[360px] text-center select-none mt-1"
+            style={{
+              fontFamily: "'Poppins', sans-serif",
+              fontWeight: 800,
+              fontSize: 'clamp(36px, 11vw, 50px)',
+              lineHeight: 1.03,
+              letterSpacing: '-0.03em',
+            }}
+          >
+            <span className="block text-[#ff6900]">YOUR</span>
+            <span className="block text-[#0A1118]">DASHBOARD</span>
+            <span className="block text-[#ff6900]">AWAITS</span>
+          </motion.h2>
+
+          {/* 2. Desktop Dashboard Monitor rising up from below */}
+          <motion.div
+            initial={{ opacity: 0, y: 56, scale: 0.96 }}
+            animate={
+              isTextActive
+                ? { opacity: 1, y: 0, scale: 1 }
+                : { opacity: 0, y: 56, scale: 0.96 }
+            }
+            transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[330px] mt-5 flex items-center justify-center"
+          >
+            <img
+              src="/images/dashboard/desktop-mockup.png"
+              alt="Iron Lung User Dashboard Desktop Mockup"
+              className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.14)]"
+            />
+          </motion.div>
+
+          {/* 3. Divider + 2-Line Editorial Label + Contact Us Button */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isTextActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: 0.55, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-[360px] border-t border-slate-300/80 mt-5 pt-4 flex items-center justify-between gap-4"
+          >
+            <div className="text-[11px] xs:text-xs font-semibold uppercase tracking-[0.08em] text-[#0A1118] leading-[1.45] text-left">
+              REAL-TIME LUNG
+              <br />
+              METRICS &amp; REPORTS
+            </div>
+            <button
+              type="button"
+              onClick={() => onContactUs?.()}
+              className="px-5 py-2.5 rounded-md bg-[#ff6900] hover:bg-[#ff7a1a] active:scale-[0.98] text-white text-xs font-bold uppercase tracking-[0.08em] shadow-[0_6px_18px_rgba(255,105,0,0.28)] transition-all shrink-0 cursor-pointer"
+            >
+              CONTACT US
+            </button>
+          </motion.div>
+
+          {/* 4. Continuation: Overlapping Athlete Photo + Phone Mockup */}
+          <div className="w-full max-w-[360px] mt-8 relative">
+            {/* Right: Dark-framed Athlete on IronLung Device */}
+            <div className="w-[74%] ml-auto aspect-[16/10] rounded-lg overflow-hidden shadow-[0_12px_28px_rgba(10,17,24,0.18)] bg-[#0A1118]">
+              <img
+                src="/images/about/about-hero-man.jpg"
+                alt="Athlete training with IronLung"
+                className="w-full h-full object-cover object-top select-none pointer-events-none"
+              />
+            </div>
+
+            {/* Left Foreground: Overlapping Phone Session Report Mockup */}
+            <div className="w-[44%] -mt-20 relative z-10">
+              <img
+                src="/images/dashboard/phone-mockup.png"
+                alt="Iron Lung Mobile App Session Report Mockup"
+                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_16px_30px_rgba(0,0,0,0.22)]"
+              />
+            </div>
+
+            {/* Bottom Bold Statement */}
+            <p
+              className="mt-5 text-left text-[17px] xs:text-[19px] font-bold uppercase tracking-[-0.015em] leading-[1.28] text-[#0A1118]"
+              style={{ fontFamily: "'Poppins', sans-serif" }}
+            >
+              TRACK EVERY BREATH, MONITOR YOUR LUNG SCORE, AND TRAIN SMARTER EVERY SINGLE DAY.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* ===================================================================== */}
+          {/* LAYER 1: POPCORN TEXT (Plays ONCE on entry, then glides off-screen)   */}
+          {/* ===================================================================== */}
       <div
         className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-20 px-4 sm:px-8"
         style={{
@@ -1445,6 +1568,8 @@ export const DashboardSectionOverlay: React.FC<DashboardSectionOverlayProps> = (
           </motion.div>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };
