@@ -225,16 +225,16 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
         </div>
 
         {/* Responsive Content Wrapper: Single-column on mobile, 2-column grid on tablet, absolute canvas on desktop */}
-        <div className="relative w-full max-w-full h-full min-h-full flex flex-col justify-between md:grid md:grid-cols-12 md:gap-8 lg:block lg:gap-0 pt-[52px] xs:pt-[56px] sm:pt-24 lg:pt-0 px-4 xs:px-5 sm:px-8 lg:px-0 pb-2 xs:pb-3 sm:pb-12 lg:pb-0 pointer-events-auto box-border">
+        <div className="relative w-full max-w-full h-full min-h-full flex flex-col justify-evenly sm:justify-between md:grid md:grid-cols-12 md:gap-8 lg:block lg:gap-0 pt-[70px] xs:pt-[76px] sm:pt-24 lg:pt-0 px-5 xs:px-6 sm:px-8 lg:px-0 pb-4 xs:pb-5 sm:pb-12 lg:pb-0 pointer-events-auto box-border">
           
           {/* ======================================================== */}
           {/* LEFT SUB-COLUMN: Story marker, Headline, Paragraph, Video */}
           {/* ======================================================== */}
-          <div className="w-full max-w-full min-w-0 shrink-0 md:col-span-5 flex flex-col items-start justify-start z-10 lg:absolute lg:top-[86px] xl:top-[94px] lg:left-[2%] xl:left-[2.5%] lg:w-[27%] lg:max-w-[260px] xl:max-w-[285px]">
+          <div className="w-full max-w-full min-w-0 shrink-0 md:col-span-5 flex flex-col items-center sm:items-start justify-start z-10 lg:absolute lg:top-[86px] xl:top-[94px] lg:left-[2%] xl:left-[2.5%] lg:w-[27%] lg:max-w-[260px] xl:max-w-[285px]">
             {/* Top Group: Marker, Headline, Paragraph */}
-            <div className="flex flex-col items-start w-full min-w-0">
-              {/* Section Chapter Marker */}
-              <div className="flex items-start gap-2 sm:gap-3 mb-1.5 xs:mb-2 sm:mb-4 lg:mb-5 xl:mb-6 z-20 pointer-events-none">
+            <div className="flex flex-col items-center text-center sm:items-start sm:text-left w-full min-w-0">
+              {/* Section Chapter Marker (Desktop/Tablet only) */}
+              <div className="hidden sm:flex items-start gap-2 sm:gap-3 mb-1.5 xs:mb-2 sm:mb-4 lg:mb-5 xl:mb-6 z-20 pointer-events-none">
                 <motion.div
                   initial={{ scale: 0, opacity: 0 }}
                   animate={isEntered ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
@@ -254,7 +254,7 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
 
               {/* Primary Editorial Headline Stack */}
               <h2
-                className="flex flex-col items-start tracking-tight text-[#0A1118] select-none"
+                className="flex flex-col items-center sm:items-start tracking-tight text-[#0A1118] select-none"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
                 <div className="overflow-hidden">
@@ -262,7 +262,7 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
                     initial={{ opacity: 0, y: 26 }}
                     animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
                     transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1], delay: 0.22 }}
-                    className="italic font-normal text-[30px] xs:text-[36px] sm:text-[44px] lg:text-[56px] xl:text-[64px] text-[#0A1118] leading-[0.92] lg:leading-[0.92] mb-0.5 block"
+                    className="italic font-normal text-[32px] xs:text-[36px] sm:text-[44px] lg:text-[56px] xl:text-[64px] text-[#0A1118] leading-[1.02] sm:leading-[0.92] lg:leading-[0.92] mb-0.5 block"
                     style={{ letterSpacing: '-0.02em' }}
                   >
                     People
@@ -273,38 +273,40 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
                     initial={{ opacity: 0, y: 26 }}
                     animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
                     transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1], delay: 0.34 }}
-                    className="font-bold text-[26px] xs:text-[32px] sm:text-[38px] lg:text-[50px] xl:text-[58px] text-[#0A1118] leading-[0.92] lg:leading-[0.92] tracking-[-0.025em] block"
+                    className="font-bold text-[30px] xs:text-[34px] sm:text-[38px] lg:text-[50px] xl:text-[58px] text-[#0A1118] leading-[1.02] sm:leading-[0.92] lg:leading-[0.92] tracking-[-0.025em] block"
                   >
                     Breathe
                   </motion.span>
                 </div>
-                <div className="overflow-hidden">
-                  <motion.span
-                    initial={{ opacity: 0, y: 26 }}
-                    animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
-                    transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1], delay: 0.46 }}
-                    className="font-bold text-[26px] xs:text-[32px] sm:text-[38px] lg:text-[50px] xl:text-[58px] text-[#0A1118] leading-[0.92] lg:leading-[0.92] tracking-[-0.025em] block"
-                  >
-                    Brighter
-                  </motion.span>
-                </div>
-                <div className="overflow-hidden">
-                  <motion.span
-                    initial={{ opacity: 0, y: 26 }}
-                    animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
-                    transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1], delay: 0.58 }}
-                    className="font-bold text-[26px] xs:text-[32px] sm:text-[38px] lg:text-[50px] xl:text-[58px] text-[#ff6900] leading-[0.92] lg:leading-[0.92] tracking-[-0.025em] inline-flex items-baseline"
-                  >
-                    Lives
+                <div className="flex flex-wrap justify-center gap-x-2 sm:block">
+                  <div className="overflow-hidden">
                     <motion.span
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={isEntered ? { opacity: 1, scale: [0, 1.45, 1] } : { opacity: 0, scale: 0 }}
-                      transition={{ duration: 0.45, ease: 'easeOut', delay: 0.74 }}
-                      className="text-[#0A1118] inline-block origin-center"
+                      initial={{ opacity: 0, y: 26 }}
+                      animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
+                      transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1], delay: 0.46 }}
+                      className="font-bold text-[30px] xs:text-[34px] sm:text-[38px] lg:text-[50px] xl:text-[58px] text-[#0A1118] leading-[1.02] sm:leading-[0.92] lg:leading-[0.92] tracking-[-0.025em] block"
                     >
-                      .
+                      Brighter
                     </motion.span>
-                  </motion.span>
+                  </div>
+                  <div className="overflow-hidden">
+                    <motion.span
+                      initial={{ opacity: 0, y: 26 }}
+                      animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }}
+                      transition={{ duration: 0.5, ease: [0.215, 0.61, 0.355, 1], delay: 0.58 }}
+                      className="font-bold text-[30px] xs:text-[34px] sm:text-[38px] lg:text-[50px] xl:text-[58px] text-[#ff6900] leading-[1.02] sm:leading-[0.92] lg:leading-[0.92] tracking-[-0.025em] inline-flex items-baseline"
+                    >
+                      Lives
+                      <motion.span
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={isEntered ? { opacity: 1, scale: [0, 1.45, 1] } : { opacity: 0, scale: 0 }}
+                        transition={{ duration: 0.45, ease: 'easeOut', delay: 0.74 }}
+                        className="text-[#0A1118] inline-block origin-center"
+                      >
+                        .
+                      </motion.span>
+                    </motion.span>
+                  </div>
                 </div>
               </h2>
 
@@ -313,14 +315,14 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
                 initial={{ opacity: 0, y: 14 }}
                 animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
                 transition={{ duration: 0.65, ease: [0.25, 1, 0.5, 1], delay: 0.82 }}
-                className="font-manrope font-normal text-[11px] xs:text-[12px] sm:text-[11.5px] lg:text-[11.5px] xl:text-[12.5px] text-[#4A5568] leading-[1.42] xs:leading-[1.48] sm:leading-[1.58] lg:leading-[1.6] max-w-xl lg:max-w-[235px] xl:max-w-[260px] mt-2 xs:mt-2.5 sm:mt-5 lg:mt-6 xl:mt-7"
+                className="font-manrope font-normal text-[12px] xs:text-[13px] sm:text-[11.5px] lg:text-[11.5px] xl:text-[12.5px] text-[#4A5568] leading-[1.52] sm:leading-[1.58] lg:leading-[1.6] max-w-[340px] sm:max-w-xl lg:max-w-[235px] xl:max-w-[260px] mx-auto sm:mx-0 mt-3 xs:mt-3.5 sm:mt-5 lg:mt-6 xl:mt-7"
               >
                 Iron Lung was born from a simple belief — better breathing creates a brighter, healthier, more human future. We combine science, design and technology to make respiratory wellness accessible to everyone.
               </motion.p>
             </div>
 
-            {/* Video Trigger (Positioned cohesively below paragraph matching reference) */}
-            <div className="mt-2.5 xs:mt-3 sm:mt-6 lg:mt-7 xl:mt-8 z-10 pointer-events-auto">
+            {/* Video Trigger (Desktop/Tablet only; on mobile play button sits centered on the image) */}
+            <div className="hidden sm:block mt-2.5 xs:mt-3 sm:mt-6 lg:mt-7 xl:mt-8 z-10 pointer-events-auto">
               <motion.a
                 href={YOUTUBE_VIDEO_URL}
                 target="_blank"
@@ -345,12 +347,12 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
           {/* ======================================================== */}
           {/* RIGHT SECTION: Structured 4-Row Editorial Grid            */}
           {/* ======================================================== */}
-          <div className="w-full max-w-full min-w-0 flex-1 min-h-0 md:col-span-7 flex flex-col justify-between z-10 lg:absolute lg:top-[76px] xl:top-[82px] lg:bottom-8 sm:lg:bottom-10 lg:left-[34%] xl:left-[33.5%] lg:right-[3.5%] lg:w-auto lg:max-w-[640px] xl:max-w-[700px] mt-2 xs:mt-2.5 sm:mt-6 md:mt-0">
+          <div className="w-full max-w-full min-w-0 sm:flex-1 min-h-0 md:col-span-7 flex flex-col justify-between z-10 lg:absolute lg:top-[76px] xl:top-[82px] lg:bottom-8 sm:lg:bottom-10 lg:left-[34%] xl:left-[33.5%] lg:right-[3.5%] lg:w-auto lg:max-w-[640px] xl:max-w-[700px] mt-3 xs:mt-4 sm:mt-6 md:mt-0 gap-4 sm:gap-0">
             
-            {/* ROW 1: Mountain Image + Right Rail (Compact on mobile, flexibly expands on desktop) */}
-            <div className="flex-[1.1] min-h-[95px] xs:min-h-[105px] sm:min-h-[136px] md:flex-1 md:min-h-0 grid grid-cols-[1fr_102px] xs:grid-cols-[1fr_118px] sm:grid-cols-[1fr_auto] gap-2.5 xs:gap-3 sm:gap-x-4 lg:gap-x-5 xl:gap-x-6 items-stretch mb-1.5 xs:mb-2 lg:mb-2.5 xl:mb-3.5 w-full min-w-0 max-w-full">
+            {/* ROW 1: Mountain Image + Right Rail (Full-width video card on mobile, 2-col on sm+) */}
+            <div className="sm:flex-[1.1] min-h-[200px] xs:min-h-[225px] sm:min-h-[136px] md:flex-1 md:min-h-0 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2.5 xs:gap-3 sm:gap-x-4 lg:gap-x-5 xl:gap-x-6 items-stretch mb-0 sm:mb-2 lg:mb-2.5 xl:mb-3.5 w-full min-w-0 max-w-full">
               {/* Upper Mountain Landscape Image */}
-              <div className="relative w-full min-w-0 h-full min-h-[95px] xs:min-h-[105px] sm:min-h-[136px] rounded-[6px] sm:rounded-[4px] overflow-hidden shadow-sm border border-slate-200/50 bg-[#EFECE6] group select-none">
+              <div className="relative w-full min-w-0 h-full min-h-[200px] xs:min-h-[225px] sm:min-h-[136px] rounded-[12px] sm:rounded-[4px] overflow-hidden shadow-md sm:shadow-sm border border-slate-200/50 bg-[#EFECE6] group select-none">
                 <motion.div
                   initial={{ clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)' }}
                   animate={
@@ -369,12 +371,12 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
                       transform: `translateY(${mountainParallaxY}px) scale(1.06)`,
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none z-10" />
+                  <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none z-10" />
                   <motion.div
                     initial={{ opacity: 0, y: 6 }}
                     animate={isEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
                     transition={{ duration: 0.5, ease: 'easeOut', delay: 0.9 }}
-                    className="absolute bottom-2.5 left-3 sm:bottom-2.5 sm:left-3.5 lg:bottom-3 lg:left-4 pointer-events-none z-20 flex flex-col items-start"
+                    className="hidden sm:flex absolute bottom-2.5 left-3 sm:bottom-2.5 sm:left-3.5 lg:bottom-3 lg:left-4 pointer-events-none z-20 flex-col items-start"
                   >
                     <span className="font-manrope font-bold sm:font-semibold text-[8.5px] xs:text-[9px] sm:text-[8px] lg:text-[9px] xl:text-[10px] tracking-[0.18em] sm:tracking-[0.22em] text-white uppercase leading-[1.35] drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
                       A CLEARER <br />
@@ -383,11 +385,24 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
                     </span>
                     <div className="w-4 h-[2px] bg-[#ff6900] mt-1.5 rounded-full sm:hidden" />
                   </motion.div>
+
+                  {/* Mobile Centered Play Button Overlay */}
+                  <a
+                    href={YOUTUBE_VIDEO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Play Our Story Video on YouTube"
+                    className="sm:hidden absolute inset-0 z-20 flex items-center justify-center bg-black/10 active:bg-black/20 transition-colors"
+                  >
+                    <div className="w-14 h-14 xs:w-16 xs:h-16 rounded-full border-2 border-white bg-black/20 backdrop-blur-[2px] flex items-center justify-center shadow-lg transition-transform active:scale-95">
+                      <Play size={22} className="fill-white text-white translate-x-[1.5px]" />
+                    </div>
+                  </a>
                 </motion.div>
               </div>
 
-              {/* Right Rail: Healthier People */}
-              <div className="w-[102px] xs:w-[118px] sm:w-[110px] lg:w-[125px] xl:w-[140px] min-w-0 max-w-full flex flex-col items-start justify-start self-stretch py-0.5 sm:py-0 gap-1 sm:gap-0">
+              {/* Right Rail: Healthier People (Desktop/Tablet only) */}
+              <div className="hidden sm:flex w-[102px] xs:w-[118px] sm:w-[110px] lg:w-[125px] xl:w-[140px] min-w-0 max-w-full flex-col items-start justify-start self-stretch py-0.5 sm:py-0 gap-1 sm:gap-0">
                 {/* Top: "Healthier People, Brighter Tomorrows" */}
                 <div className="flex flex-col items-start gap-0.5 xl:gap-1">
                   <motion.span
@@ -423,8 +438,8 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
               </div>
             </div>
 
-            {/* ROW 2: Face Image — full width (Flexibly expands on mobile to fill vertical space, fills middle space on desktop) */}
-            <div className="flex-1 min-h-[64px] xs:min-h-[72px] sm:h-[98px] md:flex-[0.78] md:min-h-0 relative mb-1.5 xs:mb-2 lg:mb-2.5 xl:mb-3.5 w-full min-w-0 max-w-full">
+            {/* ROW 2: Face Image — full width (Desktop/Tablet only) */}
+            <div className="hidden sm:block flex-1 min-h-[64px] xs:min-h-[72px] sm:h-[98px] md:flex-[0.78] md:min-h-0 relative mb-1.5 xs:mb-2 lg:mb-2.5 xl:mb-3.5 w-full min-w-0 max-w-full">
               <div className="relative w-full min-w-0 max-w-full h-full min-h-[64px] xs:min-h-[72px] sm:min-h-[98px] rounded-[6px] sm:rounded-[4px] overflow-hidden shadow-sm border border-slate-200/50 bg-[#EFECE6] group select-none">
                 <motion.div
                   initial={{ clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)' }}
@@ -570,11 +585,11 @@ export const AboutSectionOverlay: React.FC<AboutSectionOverlayProps> = ({
               </div>
             </div>
 
-            {/* Mobile Subtle Horizontal Rule separating Stats from Our Purpose */}
+            {/* Mobile Subtle Horizontal Rule below Stats */}
             <div className="sm:hidden w-full h-[1px] bg-slate-300/60 my-1 xs:my-2" />
 
-            {/* ROW 4: Bottom Purpose Editorial Rule (Anchored at the bottom baseline, aligned with 01 / 04) */}
-            <div className="shrink-0 flex items-center gap-2 xs:gap-2.5 sm:gap-4 pt-0.5 xs:pt-1 sm:pt-1.5 lg:pt-2 pointer-events-none z-10 w-full min-w-0 max-w-full">
+            {/* ROW 4: Bottom Purpose Editorial Rule (Desktop/Tablet only) */}
+            <div className="hidden sm:flex shrink-0 items-center gap-2 xs:gap-2.5 sm:gap-4 pt-0.5 xs:pt-1 sm:pt-1.5 lg:pt-2 pointer-events-none z-10 w-full min-w-0 max-w-full">
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={isEntered ? { opacity: 1 } : { opacity: 0 }}
