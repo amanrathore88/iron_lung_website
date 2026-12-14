@@ -5,6 +5,7 @@ import { StudioRoomBackground } from './components/sections/hero/StudioRoomBackg
 import { Hero3DCanvas } from './components/sections/hero/Hero3DCanvas';
 import { HeroOverlay } from './components/sections/hero/HeroOverlay';
 import { ScrollyFeaturesOverlay } from './components/sections/features/ScrollyFeaturesOverlay';
+import { MobileStageNavigator } from './components/sections/features/MobileStageNavigator';
 import { AboutSectionOverlay } from './components/sections/about/AboutSectionOverlay';
 import { DashboardSectionOverlay } from './components/sections/dashboard/DashboardSectionOverlay';
 import { BookDemoModal } from './components/modals/BookDemoModal';
@@ -728,6 +729,14 @@ export const App: React.FC = () => {
                   onExploreScreen={() => scrollToStage('screen')}
                   onExploreUV={() => scrollToStage('uv')}
                   onExploreChair={() => scrollToStage('comfort')}
+                />
+              )}
+
+              {/* Layer 5 (z-[35]): Mobile-only Quick Stage Navigator (Hero -> 01 -> 02 -> 03 -> Next) */}
+              {isAppReady && (
+                <MobileStageNavigator
+                  scrollProgress={scrollProgress}
+                  onSelectStage={(stage) => scrollToStage(stage)}
                 />
               )}
             </div>
