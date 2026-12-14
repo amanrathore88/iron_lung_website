@@ -18,33 +18,33 @@ export interface YouTubeVideoItem {
 /** First five videos from the official @Ironlung_in YouTube channel. */
 export const YOUTUBE_CHANNEL_VIDEOS: readonly YouTubeVideoItem[] = [
   {
-    id: 'psTvguKilE8',
-    title: 'How to Add a New Member to an Ironlung Device (English)',
-    duration: '0:57',
-    url: 'https://www.youtube.com/watch?v=psTvguKilE8',
+    id: 'qQq6BMh3NA8',
+    title: 'IronLung Device Assembly Guide | Step-by-Step Installation & Setup Tutorial',
+    duration: '3:32',
+    url: 'https://www.youtube.com/watch?v=qQq6BMh3NA8',
   },
   {
-    id: '6oa0EO7qQt4',
-    title: 'How to Use Ironlung Device (English)',
-    duration: '0:44',
-    url: 'https://www.youtube.com/watch?v=6oa0EO7qQt4',
+    id: 'vvjUVOfETUs',
+    title: 'IronLung Complete Guide for Device Owners | Features, App & Device Management',
+    duration: '1:10',
+    url: 'https://www.youtube.com/watch?v=vvjUVOfETUs',
   },
   {
-    id: 'ufgY7xOq2yo',
-    title: 'Ironlung Detailed Explanation for Device Owners (English)',
-    duration: '1:16',
-    url: 'https://www.youtube.com/watch?v=ufgY7xOq2yo',
-  },
-  {
-    id: '0GYnDedw2Ig',
-    title: 'Ironlung Detailed Explanation (English)',
-    duration: '0:56',
-    url: 'https://www.youtube.com/watch?v=0GYnDedw2Ig',
+    id: 'tZUn-tXnT4Q',
+    title: 'How to Add New Members to IronLung | Step-by-Step User Registration Guide',
+    duration: '0:49',
+    url: 'https://www.youtube.com/watch?v=tZUn-tXnT4Q',
   },
   {
     id: '_lCtX6oL7NI',
-    title: 'How to Use Ironlung Device',
+    title: 'How to Use the IronLung Device | Step-by-Step Usage & Training Guide',
     duration: '0:41',
     url: 'https://www.youtube.com/watch?v=_lCtX6oL7NI',
+  },
+  {
+    id: 'P6O7D4SdIbE',
+    title: 'IronLung Explained in Hindi | Complete Product Overview, Features & How It Works',
+    duration: '0:53',
+    url: 'https://www.youtube.com/watch?v=P6O7D4SdIbE',
   },
 ] as const;
