@@ -50,7 +50,8 @@ export const App: React.FC = () => {
         hash.includes('technology') ||
         pathname.includes('technology') ||
         hash.includes('how-it-works') ||
-        pathname.includes('how-it-works')
+        pathname.includes('how-it-works') ||
+        hash.includes('features')
       ) {
         return 'technology';
       }
@@ -83,7 +84,8 @@ export const App: React.FC = () => {
         hash.includes('technology') ||
         pathname.includes('technology') ||
         hash.includes('how-it-works') ||
-        pathname.includes('how-it-works')
+        pathname.includes('how-it-works') ||
+        hash.includes('features')
       ) {
         setCurrentView('technology');
       } else if (hash.includes('about') || pathname.includes('about')) {

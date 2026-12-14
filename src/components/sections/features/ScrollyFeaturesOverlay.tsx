@@ -11,29 +11,29 @@ interface ScrollyFeaturesOverlayProps {
 export const ScrollyFeaturesOverlay: React.FC<ScrollyFeaturesOverlayProps> = ({
   scrollProgress,
 }) => {
-  // Phase 1 (Section 01 - Touchscreen): Fades in from 0.14, locked at 0.24-0.36, fades out by 0.44
+  // Phase 1 (Section 01 - Touchscreen): Fades in 0.14-0.22, locked 0.22-0.36, fades out by 0.41
   const sec1Opacity = Math.min(
     1,
-    Math.max(0, scrollProgress < 0.24 ? (scrollProgress - 0.14) / 0.10 : (0.44 - scrollProgress) / 0.08)
+    Math.max(0, scrollProgress < 0.22 ? (scrollProgress - 0.14) / 0.08 : (0.41 - scrollProgress) / 0.05)
   );
-  const sec1TranslateY = (1 - Math.min(1, Math.max(0, (scrollProgress - 0.14) / 0.10))) * 32;
-  const isSec1Active = scrollProgress >= 0.16 && scrollProgress <= 0.42;
+  const sec1TranslateY = (1 - Math.min(1, Math.max(0, (scrollProgress - 0.14) / 0.08))) * 28;
+  const isSec1Active = scrollProgress >= 0.15 && scrollProgress <= 0.405;
 
-  // Phase 2 (Section 02 - UV Sanitization): Fades in from 0.38, locked at 0.46-0.58, fades out by 0.66
+  // Phase 2 (Section 02 - UV Sanitization): Fades in 0.415-0.48, locked 0.48-0.58, fades out by 0.625
   const sec2Opacity = Math.min(
     1,
-    Math.max(0, scrollProgress < 0.46 ? (scrollProgress - 0.38) / 0.08 : (0.66 - scrollProgress) / 0.08)
+    Math.max(0, scrollProgress < 0.48 ? (scrollProgress - 0.415) / 0.065 : (0.625 - scrollProgress) / 0.045)
   );
-  const sec2TranslateY = (1 - Math.min(1, Math.max(0, (scrollProgress - 0.38) / 0.08))) * 32;
-  const isSec2Active = scrollProgress >= 0.40 && scrollProgress <= 0.64;
+  const sec2TranslateY = (1 - Math.min(1, Math.max(0, (scrollProgress - 0.415) / 0.065))) * 28;
+  const isSec2Active = scrollProgress >= 0.42 && scrollProgress <= 0.62;
 
-  // Phase 3 (Section 03 - Ergonomic Chair): Fades in from 0.60, locked at 0.68-0.73, fades out cleanly by 0.76
+  // Phase 3 (Section 03 - Ergonomic Chair): Fades in 0.63-0.68, locked 0.68-0.73, fades out cleanly by 0.76
   const sec3Opacity = Math.min(
     1,
-    Math.max(0, scrollProgress < 0.68 ? (scrollProgress - 0.60) / 0.08 : (0.76 - scrollProgress) / 0.03)
+    Math.max(0, scrollProgress < 0.68 ? (scrollProgress - 0.63) / 0.05 : (0.76 - scrollProgress) / 0.03)
   );
-  const sec3TranslateY = (1 - Math.min(1, Math.max(0, (scrollProgress - 0.60) / 0.08))) * 32;
-  const isSec3Active = scrollProgress >= 0.62 && scrollProgress <= 0.75;
+  const sec3TranslateY = (1 - Math.min(1, Math.max(0, (scrollProgress - 0.63) / 0.05))) * 28;
+  const isSec3Active = scrollProgress >= 0.635 && scrollProgress <= 0.755;
 
   if (scrollProgress < 0.12 || scrollProgress > 0.78) {
     return null;
@@ -46,53 +46,60 @@ export const ScrollyFeaturesOverlay: React.FC<ScrollyFeaturesOverlayProps> = ({
       {/* ======================================================== */}
       {/* Line 1: From Hero bottom center down towards Section 01 */}
       <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
         className="hidden md:block absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 z-10"
         style={{
           opacity: sec1Opacity * 0.85,
         }}
       >
         <path
-          d="M 50% 12% C 50% 22%, 58% 28%, 68% 30%"
+          d="M 50 12 C 50 22, 58 28, 68 30"
           fill="none"
           stroke="#ff6900"
           strokeWidth="1.75"
           strokeLinecap="round"
-          strokeDasharray="1000"
-          strokeDashoffset="0"
+          vectorEffect="non-scaling-stroke"
           className="opacity-90"
         />
       </svg>
 
-      {/* Line 2: S-curve looping from Section 01 into Section 02 */}
+      {/* Line 2: S-curve bridging Section 01 into Section 02 (fades out before cards settle) */}
       <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
         className="hidden md:block absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 z-10"
         style={{
-          opacity: Math.min(sec1Opacity, sec2Opacity) > 0 ? 0.7 : (scrollProgress > 0.36 && scrollProgress < 0.58 ? 0.8 : 0),
+          opacity: scrollProgress > 0.36 && scrollProgress < 0.48 ? 0.75 * (1 - Math.max(0, (scrollProgress - 0.43) / 0.05)) : 0,
         }}
       >
         <path
-          d="M 70% 55% C 62% 64%, 48% 66%, 42% 75%"
+          d="M 58 55 C 54 64, 46 66, 40 75"
           fill="none"
           stroke="#ff6900"
           strokeWidth="1.75"
           strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
           className="opacity-80"
         />
       </svg>
 
       {/* Line 3: S-curve looping from Section 02 into Section 03 */}
       <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
         className="hidden md:block absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 z-10"
         style={{
           opacity: Math.min(sec2Opacity, sec3Opacity) > 0 ? 0.7 : (scrollProgress > 0.58 && scrollProgress < 0.76 ? sec3Opacity * 0.8 : 0),
         }}
       >
         <path
-          d="M 42% 72% C 52% 78%, 62% 76%, 68% 84%"
+          d="M 42 72 C 52 78, 62 76, 68 84"
           fill="none"
           stroke="#ff6900"
           strokeWidth="1.75"
           strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
           className="opacity-80"
         />
       </svg>
@@ -676,7 +683,7 @@ export const ScrollyFeaturesOverlay: React.FC<ScrollyFeaturesOverlayProps> = ({
         </div>
 
         {/* TABLET & DESKTOP Right Column Content (hidden on mobile) */}
-        <div className="hidden md:flex w-full md:max-w-[245px] lg:max-w-xl flex-col items-start gap-2 sm:gap-3 lg:gap-5 pointer-events-auto ml-auto">
+        <div className="hidden md:flex w-full md:max-w-[245px] lg:max-w-[440px] xl:max-w-[480px] flex-col items-start gap-2 sm:gap-3 lg:gap-5 pointer-events-auto ml-auto">
           {/* Section Number & Kicker */}
           <div className="flex flex-col items-start gap-0.5 sm:gap-1">
             <div className="flex items-center gap-2 sm:gap-3">
@@ -700,7 +707,7 @@ export const ScrollyFeaturesOverlay: React.FC<ScrollyFeaturesOverlayProps> = ({
               initial={{ opacity: 0, y: 6 }}
               animate={isSec2Active ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
               transition={isSec2Active ? { duration: 0.24, delay: 0.24, ease: [0.22, 1, 0.36, 1] } : { duration: 0.15 }}
-              className="text-[9px] sm:text-[10px] lg:text-xs font-bold tracking-[0.20em] sm:tracking-[0.22em] text-slate-500 uppercase mt-0.5"
+              className="text-[9px] sm:text-[10px] lg:text-xs font-bold tracking-[0.20em] sm:tracking-[0.22em] text-slate-700 uppercase mt-0.5"
             >
               UV SANITIZATION
             </motion.span>
@@ -732,7 +739,7 @@ export const ScrollyFeaturesOverlay: React.FC<ScrollyFeaturesOverlayProps> = ({
               initial={{ opacity: 0, y: 15 }}
               animate={isSec2Active ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
               transition={isSec2Active ? { duration: 0.62, delay: 0.62, ease: [0.22, 1, 0.36, 1] } : { duration: 0.15 }}
-              className="text-[11px] sm:text-[11px] lg:text-base text-slate-600 leading-relaxed font-normal"
+              className="text-[11px] sm:text-[11px] lg:text-base text-slate-800 leading-relaxed font-normal"
             >
               Advanced UV-C sanitization technology keeps the breathing interface clean and safe for every session.
             </motion.p>

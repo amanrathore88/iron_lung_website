@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
 import { SOCIAL_LINKS } from "@/lib/constants";
-import { ArrowUpRight, Send, Layers, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Send, Layers, MessageCircle, X } from "lucide-react";
 
 // Register ScrollTrigger safely for React
 if (typeof window !== "undefined") {
@@ -249,6 +249,7 @@ const MarqueeItem = () => (
 );
 
 export function CinematicFooter() {
+  const [legalModal, setLegalModal] = useState<"privacy" | "terms" | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const giantTextRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -319,6 +320,32 @@ export function CinematicFooter() {
     }
   };
 
+  const handleFeaturesClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const isAlreadyTech =
+      window.location.hash.toLowerCase().includes("how-it-works") ||
+      window.location.hash.toLowerCase().includes("technology") ||
+      window.location.pathname.toLowerCase().includes("how-it-works") ||
+      window.location.pathname.toLowerCase().includes("technology");
+
+    if (isAlreadyTech) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      window.history.pushState(null, "", "#how-it-works");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  };
+
+  useEffect(() => {
+    if (!legalModal) return;
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") setLegalModal(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [legalModal]);
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
@@ -340,8 +367,8 @@ export function CinematicFooter() {
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[90px] pointer-events-none z-0" />
           <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none" />
 
-          {/* Giant background text: IRON LUNG - centered, fully visible across all screen sizes */}
-          <div className="absolute bottom-16 sm:bottom-20 md:bottom-24 inset-x-0 w-full flex items-center justify-center z-0 pointer-events-none select-none overflow-hidden px-4">
+          {/* Giant background text: IRON LUNG - centered, cleanly above bottom controls on mobile */}
+          <div className="absolute bottom-24 sm:bottom-20 md:bottom-24 inset-x-0 w-full flex items-center justify-center z-0 pointer-events-none select-none overflow-hidden px-4">
             <div
               ref={giantTextRef}
               className="footer-giant-bg-text whitespace-nowrap font-display uppercase tracking-tight text-center"
@@ -387,7 +414,8 @@ export function CinematicFooter() {
                 
                 <MagneticButton 
                   as="a" 
-                  href="#features" 
+                  href="#how-it-works"
+                  onClick={handleFeaturesClick}
                   className="footer-glass-pill px-6 sm:px-8 md:px-10 2xl:px-12 py-3.5 sm:py-4 md:py-5 2xl:py-5.5 rounded-full text-foreground font-bold text-xs sm:text-sm md:text-base 2xl:text-lg flex items-center gap-2.5 sm:gap-3 2xl:gap-3.5 group border-border hover:border-[#ff6900]/50 shadow-md"
                 >
                   <div className="w-7 h-7 sm:w-8 sm:h-8 2xl:w-9 2xl:h-9 rounded-full bg-black/5 text-foreground flex items-center justify-center group-hover:text-[#ff6900] transition-all">
@@ -435,10 +463,20 @@ export function CinematicFooter() {
                 >
                   YouTube
                 </MagneticButton>
-                <MagneticButton as="a" href="#privacy-policy" className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
+                <MagneticButton
+                  as="button"
+                  type="button"
+                  onClick={() => setLegalModal("privacy")}
+                  className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground"
+                >
                   Privacy Policy
                 </MagneticButton>
-                <MagneticButton as="a" href="#terms-of-service" className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground">
+                <MagneticButton
+                  as="button"
+                  type="button"
+                  onClick={() => setLegalModal("terms")}
+                  className="footer-glass-pill px-3.5 sm:px-5 2xl:px-6 py-2 sm:py-2.5 2xl:py-3 rounded-full text-muted-foreground font-medium text-[11px] sm:text-xs md:text-sm 2xl:text-base hover:text-foreground"
+                >
                   Terms of Service
                 </MagneticButton>
               </div>
@@ -446,23 +484,25 @@ export function CinematicFooter() {
           </div>
 
           {/* 3. Bottom Bar / Credits */}
-          <div className="relative z-20 w-full border-t border-border/50 pt-5 pb-8 px-4 sm:px-6 md:px-12">
-            <div className="w-full max-w-7xl 2xl:max-w-[1400px] 3xl:max-w-[1640px] 4xl:max-w-[1840px] 5xl:max-w-[2200px] mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-4 text-center md:text-left">
+          <div className="relative z-20 w-full border-t border-border/50 pt-4 pb-6 sm:pt-5 sm:pb-8 px-4 sm:px-6 md:px-12">
+            <div className="w-full max-w-7xl 2xl:max-w-[1400px] 3xl:max-w-[1640px] 4xl:max-w-[1840px] 5xl:max-w-[2200px] mx-auto flex items-center justify-between gap-4">
             
             {/* Copyright */}
-            <div className="text-muted-foreground text-[11px] md:text-xs 2xl:text-sm font-semibold tracking-wider uppercase font-mono justify-self-center md:justify-self-start order-2 md:order-1">
+            <div className="text-muted-foreground text-[10.5px] sm:text-[11px] md:text-xs 2xl:text-sm font-semibold tracking-wider uppercase font-mono">
               © {new Date().getFullYear()} Iron Lung. All rights reserved.
             </div>
 
             {/* Back to top */}
-            <div className="justify-self-center md:justify-self-end order-1 md:order-2">
+            <div className="shrink-0">
               <MagneticButton
                 as="button"
+                type="button"
                 onClick={scrollToTop}
                 title="Back to Top"
-                className="w-11 h-11 2xl:w-12 2xl:h-12 rounded-full footer-glass-pill flex items-center justify-center text-muted-foreground hover:text-[#ff6900] group shadow-sm hover:shadow-md transition-all"
+                aria-label="Back to Top"
+                className="w-10 h-10 sm:w-11 sm:h-11 2xl:w-12 2xl:h-12 rounded-full footer-glass-pill flex items-center justify-center text-muted-foreground hover:text-[#ff6900] group shadow-sm hover:shadow-md transition-all"
               >
-                <svg className="w-5 h-5 transform group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 sm:w-5 sm:h-5 transform group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
                 </svg>
               </MagneticButton>
@@ -472,6 +512,67 @@ export function CinematicFooter() {
           </div>
         </footer>
       </div>
+
+      {/* Legal Policy Modal (Privacy Policy / Terms of Service) */}
+      {legalModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={legalModal === "privacy" ? "Privacy Policy" : "Terms of Service"}
+          onClick={() => setLegalModal(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl bg-white text-slate-900 border border-slate-200 shadow-2xl p-6 sm:p-7 relative max-h-[85vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-950">
+                {legalModal === "privacy" ? "Privacy Policy" : "Terms of Service"}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                aria-label="Close modal"
+                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-[#ff6900] text-slate-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            {legalModal === "privacy" ? (
+              <div className="mt-4 space-y-3 text-sm text-slate-600 leading-relaxed">
+                <p>
+                  <strong>Medantrik Medtech Pvt. Ltd. (IRONLUNG)</strong> respects your privacy and protects any contact or demo inquiry details you share through this website.
+                </p>
+                <p>
+                  Information submitted via our Book a Demo or Contact forms (name, phone number, email, and organization) is used strictly to schedule product demonstrations, answer inquiries, and deliver requested training reports.
+                </p>
+                <p>
+                  We never sell or rent personal information to third parties. For privacy requests, contact{" "}
+                  <a href="mailto:info@ironlung.in" className="text-[#ff6900] font-medium hover:underline">
+                    info@ironlung.in
+                  </a>.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-3 text-sm text-slate-600 leading-relaxed">
+                <p>
+                  By accessing the <strong>IRONLUNG</strong> website, you agree to use its content, product specifications, and inquiry services solely for lawful informational and evaluation purposes.
+                </p>
+                <p>
+                  IRONLUNG is a smart respiratory muscle training system engineered for structured breathing workouts, athletic conditioning, and guided wellness tracking. Individual training outcomes may vary.
+                </p>
+                <p>
+                  All trademarks, 3D visuals, media, and software interfaces belong to <strong>Medantrik Medtech Pvt. Ltd.</strong> For commercial or institutional licensing, contact{" "}
+                  <a href="mailto:info@ironlung.in" className="text-[#ff6900] font-medium hover:underline">
+                    info@ironlung.in
+                  </a>.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -41,7 +41,7 @@ const STAGE_1_SCREEN = {
 const STAGE_2_UV = {
   target: new THREE.Vector3(0.240, -0.005, 0.120), // Shifted upward in world space (+0.045) to lower the model on screen
   camPos: new THREE.Vector3(0.217, 0.023, 1.100),  // Framing camera keeping nozzle top strictly below red line (y >= 82px)
-  xOffsetRatio: 0.195,                             // Positions handset cleanly on left column
+  xOffsetRatio: 0.245,                             // Positions handset cleanly in left column with generous text clearance
   baseRotY: 0.839,                                 // ~48.1°: Elegant side-quarter perspective displaying horizontal barrel, body & aperture
   shadowOpacity: 0.0,
   uvIntensity: 0.0,
@@ -704,7 +704,7 @@ export const Hero3DCanvas: React.FC<Hero3DCanvasProps> = ({
           s0Y = 0.0;
           s1X = -0.21;
           s1Y = 0.0;
-          s2X = 0.195;
+          s2X = 0.245;
           s2Y = 0.0;
           s3X = -0.19;
           s3Y = 0.0;
