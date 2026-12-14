@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Play, ArrowUpRight, Youtube } from 'lucide-react';
 import { SOCIAL_LINKS, YOUTUBE_CHANNEL_VIDEOS, type YouTubeVideoItem } from '../../../lib/constants';
 
@@ -8,7 +8,6 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 interface VideoCardProps {
   video: YouTubeVideoItem;
   index: number;
-  isGridInView: boolean;
   isPlaying: boolean;
   onPlay: () => void;
   className?: string;
@@ -17,7 +16,6 @@ interface VideoCardProps {
 const VideoCard: React.FC<VideoCardProps> = ({
   video,
   index,
-  isGridInView,
   isPlaying,
   onPlay,
   className = '',
@@ -27,11 +25,8 @@ const VideoCard: React.FC<VideoCardProps> = ({
   );
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      animate={isGridInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-      transition={{ duration: 0.48, delay: index * 0.06, ease: EASE_OUT_EXPO }}
-      className={`group flex flex-col rounded-2xl bg-white border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(255,105,0,0.10)] hover:border-[#ff6900]/35 transition-[box-shadow,border-color] duration-300 overflow-hidden will-change-transform ${className}`}
+    <article
+      className={`group flex flex-col rounded-2xl bg-white border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(255,105,0,0.10)] hover:border-[#ff6900]/35 transition-[box-shadow,border-color] duration-300 overflow-hidden ${className}`}
     >
       {/* 16:9 HD Thumbnail / Inline YouTube Player */}
       <div className="relative aspect-video w-full bg-slate-950 overflow-hidden">
@@ -100,14 +95,12 @@ const VideoCard: React.FC<VideoCardProps> = ({
           <ArrowUpRight size={16} />
         </a>
       </div>
-    </motion.article>
+    </article>
   );
 };
 
 export const YouTubeSection: React.FC = () => {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const isGridInView = useInView(gridRef, { once: true, amount: 0.12 });
 
   return (
     <section
@@ -124,7 +117,7 @@ export const YouTubeSection: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff6900]/10 border border-[#ff6900]/20 text-[#ff6900] text-xs font-semibold uppercase tracking-[0.16em] mb-4"
             >
@@ -133,10 +126,10 @@ export const YouTubeSection: React.FC = () => {
             </motion.div>
 
             <motion.h2
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
               className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-950 leading-[1.12]"
             >
               Watch IRONLUNG{' '}
@@ -144,10 +137,10 @@ export const YouTubeSection: React.FC = () => {
             </motion.h2>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: 0.16, ease: EASE_OUT_EXPO }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.48, delay: 0.12, ease: EASE_OUT_EXPO }}
               className="mt-3 text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed"
             >
               Explore step-by-step guides, device walkthroughs, and setup tutorials directly from our official YouTube channel.
@@ -156,10 +149,10 @@ export const YouTubeSection: React.FC = () => {
 
           {/* YouTube Channel CTA Button */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: EASE_OUT_EXPO }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.16, ease: EASE_OUT_EXPO }}
             className="shrink-0"
           >
             <a
@@ -178,10 +171,13 @@ export const YouTubeSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* First 5 Videos: Horizontal Swipe Carousel on Mobile, Balanced 6-Column Grid on Desktop */}
-        <div
-          ref={gridRef}
-          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 scrollbar-none sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-6 sm:gap-6"
+        {/* Single smooth container reveal so mobile scroll-snap cards never glitch */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
+          className="flex overflow-x-auto snap-x snap-proximity gap-4 pb-2 -mx-4 px-4 scrollbar-none sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-6 sm:gap-6"
         >
           {YOUTUBE_CHANNEL_VIDEOS.map((video, idx) => {
             const spanClass =
@@ -196,14 +192,13 @@ export const YouTubeSection: React.FC = () => {
                 key={video.id}
                 video={video}
                 index={idx}
-                isGridInView={isGridInView}
                 isPlaying={activeVideoId === video.id}
                 onPlay={() => setActiveVideoId(video.id)}
                 className={`shrink-0 w-[82vw] max-w-[330px] snap-center sm:w-auto sm:max-w-none sm:shrink ${spanClass}`}
               />
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
