@@ -168,8 +168,8 @@ export const YouTubeSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* First 5 Videos Balanced 6-Column Grid (2 Featured Top + 3 Bottom) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6">
+        {/* First 5 Videos: Horizontal Swipe Carousel on Mobile, Balanced 6-Column Grid on Desktop */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 scrollbar-none sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-6 sm:gap-6">
           {YOUTUBE_CHANNEL_VIDEOS.map((video, idx) => {
             const spanClass =
               idx < 2
@@ -185,7 +185,7 @@ export const YouTubeSection: React.FC = () => {
                 index={idx}
                 isPlaying={activeVideoId === video.id}
                 onPlay={() => setActiveVideoId(video.id)}
-                className={spanClass}
+                className={`shrink-0 w-[82vw] max-w-[330px] snap-center sm:w-auto sm:max-w-none sm:shrink ${spanClass}`}
               />
             );
           })}
