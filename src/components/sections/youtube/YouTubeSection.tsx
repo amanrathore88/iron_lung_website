@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Play, ArrowUpRight, Youtube } from 'lucide-react';
 import { SOCIAL_LINKS, YOUTUBE_CHANNEL_VIDEOS, type YouTubeVideoItem } from '../../../lib/constants';
 
@@ -8,6 +8,7 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 interface VideoCardProps {
   video: YouTubeVideoItem;
   index: number;
+  isGridInView: boolean;
   isPlaying: boolean;
   onPlay: () => void;
   className?: string;
@@ -16,21 +17,23 @@ interface VideoCardProps {
 const VideoCard: React.FC<VideoCardProps> = ({
   video,
   index,
+  isGridInView,
   isPlaying,
   onPlay,
   className = '',
 }) => {
-  const thumbnailUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+  const [thumbSrc, setThumbSrc] = useState(
+    `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`
+  );
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay: index * 0.08, ease: EASE_OUT_EXPO }}
-      className={`group flex flex-col rounded-2xl bg-white border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(255,105,0,0.10)] hover:border-[#ff6900]/35 transition-all duration-300 overflow-hidden ${className}`}
+      initial={{ opacity: 0, y: 18 }}
+      animate={isGridInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+      transition={{ duration: 0.48, delay: index * 0.06, ease: EASE_OUT_EXPO }}
+      className={`group flex flex-col rounded-2xl bg-white border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_40px_rgba(255,105,0,0.10)] hover:border-[#ff6900]/35 transition-[box-shadow,border-color] duration-300 overflow-hidden will-change-transform ${className}`}
     >
-      {/* 16:9 Thumbnail / Inline YouTube Player */}
+      {/* 16:9 HD Thumbnail / Inline YouTube Player */}
       <div className="relative aspect-video w-full bg-slate-950 overflow-hidden">
         {isPlaying ? (
           <iframe
@@ -48,13 +51,18 @@ const VideoCard: React.FC<VideoCardProps> = ({
             className="relative w-full h-full block text-left cursor-pointer focus:outline-none"
           >
             <img
-              src={thumbnailUrl}
+              src={thumbSrc}
               alt={video.title}
               loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              decoding="async"
+              onError={() => {
+                const fallback = `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`;
+                if (thumbSrc !== fallback) setThumbSrc(fallback);
+              }}
+              className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
             />
             {/* Subtle dark vignette for contrast */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent opacity-80 group-hover:opacity-65 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent opacity-75 group-hover:opacity-60 transition-opacity duration-300" />
 
             {/* Centered Brand Play Button */}
             <div className="absolute inset-0 flex items-center justify-center">
@@ -98,6 +106,8 @@ const VideoCard: React.FC<VideoCardProps> = ({
 
 export const YouTubeSection: React.FC = () => {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isGridInView = useInView(gridRef, { once: true, amount: 0.12 });
 
   return (
     <section
@@ -156,7 +166,7 @@ export const YouTubeSection: React.FC = () => {
               href={SOCIAL_LINKS.youtubeVideos}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#ff6900] hover:bg-[#ff7a1a] text-white text-sm font-semibold shadow-[0_8px_24px_rgba(255,105,0,0.28)] hover:shadow-[0_10px_30px_rgba(255,105,0,0.42)] transition-all duration-200 whitespace-nowrap"
+              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#ff6900] hover:bg-[#ff7a1a] text-white text-sm font-semibold shadow-[0_8px_24px_rgba(255,105,0,0.28)] hover:shadow-[0_10px_30px_rgba(255,105,0,0.42)] transition-[background-color,box-shadow] duration-200 whitespace-nowrap"
             >
               <Youtube size={18} className="shrink-0" />
               <span>YouTube</span>
@@ -169,7 +179,10 @@ export const YouTubeSection: React.FC = () => {
         </div>
 
         {/* First 5 Videos: Horizontal Swipe Carousel on Mobile, Balanced 6-Column Grid on Desktop */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 scrollbar-none sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-6 sm:gap-6">
+        <div
+          ref={gridRef}
+          className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 scrollbar-none sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-6 sm:gap-6"
+        >
           {YOUTUBE_CHANNEL_VIDEOS.map((video, idx) => {
             const spanClass =
               idx < 2
@@ -183,6 +196,7 @@ export const YouTubeSection: React.FC = () => {
                 key={video.id}
                 video={video}
                 index={idx}
+                isGridInView={isGridInView}
                 isPlaying={activeVideoId === video.id}
                 onPlay={() => setActiveVideoId(video.id)}
                 className={`shrink-0 w-[82vw] max-w-[330px] snap-center sm:w-auto sm:max-w-none sm:shrink ${spanClass}`}
